@@ -1,0 +1,71 @@
+{% extends 'videos/base.html' %}
+
+{% block title %}Inicio - YouTube Manager{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="text-center mb-5">
+        <h1 class="display-3" style="color: #FF0000; font-weight: 700;">
+            <i class="fab fa-youtube"></i> Mi Canal de YouTube
+        </h1>
+        <p class="lead text-muted">Gestiona tus videos desde Django</p>
+    </div>
+
+    <div class="row mb-5 justify-content-center">
+        <div class="col-md-4 mb-4">
+            <div class="card text-white h-100 shadow-sm" style="background: linear-gradient(135deg, #ff0000 0%, #cc0000 100%); border:none; border-radius:15px;">
+                <div class="card-body text-center d-flex flex-column justify-content-center align-items-center py-4">
+                    <i class="fas fa-video fa-3x mb-3"></i>
+                    <h2 class="display-4 fw-bold">{{ total_videos|default:"0" }}</h2>
+                    <p class="mb-0 lead">Videos Subidos</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4 mb-4">
+            <div class="card text-white h-100 shadow-sm" style="background: linear-gradient(135deg, #282828 0%, #1a1a1a 100%); border:none; border-radius:15px;">
+                <div class="card-body text-center d-flex flex-column justify-content-center align-items-center py-4">
+                    <i class="fas fa-eye fa-3x mb-3"></i>
+                    <h2 class="display-4 fw-bold">{{ total_views|default:"0" }}</h2>
+                    <p class="mb-0 lead">Visualizaciones Totales</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-md-4 mb-4">
+            <div class="card text-white h-100 shadow-sm" style="background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%); border:none; border-radius:15px;">
+                <div class="card-body text-center d-flex flex-column justify-content-center align-items-center py-4">
+                    <i class="fas fa-thumbs-up fa-3x mb-3"></i>
+                    <h2 class="display-4 fw-bold">{{ total_likes|default:"0" }}</h2>
+                    <p class="mb-0 lead">Me Gusta</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        {% for video in videos %}
+        <div class="col-md-4 mb-4">
+            <div class="card h-100 shadow-sm border-0">
+                <div style="position: relative;">
+                    <img src="{{ video.thumbnail }}" class="card-img-top" alt="{{ video.titulo }}" style="height: 200px; object-fit: cover;">
+                </div>
+                <div class="card-body">
+                    <h6 class="card-title fw-bold">{{ video.titulo }}</h6>
+                    <p class="card-text small text-muted">
+                        <i class="fas fa-eye"></i> {{ video.views }} vistas
+                        <span class="ms-3"><i class="fas fa-thumbs-up"></i> {{ video.likes }}</span>
+                    </p>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="text-center mt-5">
+        <a href="{% url 'subir_video' %}" class="btn btn-danger btn-lg px-4 shadow-sm">
+            <i class="fas fa-upload"></i> Subir Nuevo Video
+        </a>
+    </div>
+</div>
+{% endblock %}
